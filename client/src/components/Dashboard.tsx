@@ -36,6 +36,11 @@ export function Dashboard({ onViewAR }: DashboardProps) {
 
   const { data: predictionData, isLoading: predictionLoading } = useQuery<PredictionResponse>({
     queryKey: ["/api/predict", modelType],
+    queryFn: async () => {
+      const response = await fetch(`/api/predict?model=${modelType}`);
+      if (!response.ok) throw new Error("Failed to fetch predictions");
+      return response.json();
+    },
     refetchInterval: 10000,
   });
 

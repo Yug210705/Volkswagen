@@ -9,6 +9,11 @@ export default function Home() {
 
   const { data: predictionData } = useQuery<PredictionResponse>({
     queryKey: ["/api/predict", "quantum"],
+    queryFn: async () => {
+      const response = await fetch("/api/predict?model=quantum");
+      if (!response.ok) throw new Error("Failed to fetch predictions");
+      return response.json();
+    },
     refetchInterval: 10000,
   });
 
