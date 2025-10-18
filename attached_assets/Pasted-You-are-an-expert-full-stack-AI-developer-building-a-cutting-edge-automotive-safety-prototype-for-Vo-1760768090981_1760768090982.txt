@@ -1,0 +1,69 @@
+You are an expert full-stack AI developer building a cutting-edge automotive safety prototype for Volkswagen i.Mobilothon called **"Quantum-Enhanced Fog Prediction Alert System"**.
+
+🎯 Objective:
+Build a simulation system that predicts fog formation ahead of a vehicle using AI + quantum-inspired optimization and provides an AR-style visual alert.
+
+🧩 Project Overview:
+The system has 3 main components:
+1. **Data & Prediction Layer (Python)** – Collect weather & visibility data, train an LSTM fog predictor, and use Qiskit to simulate a quantum optimizer that tunes model parameters.
+2. **Visualization Layer (Web Dashboard + AR Mock)** – Show real-time predictions, fog density maps, and an AR-like alert overlay (“⚠️ Fog Ahead 200 m”).
+3. **Comparison & Metrics Panel** – Display accuracy and performance comparisons between classical ML and quantum-optimized results.
+
+---
+
+### 💻 Tech Stack Requirements
+**Backend / AI**
+- Python (Flask or FastAPI)
+- Qiskit (for quantum simulation)
+- TensorFlow or PyTorch (for LSTM)
+- OpenWeatherMap API (weather + humidity + temperature + visibility)
+- NumPy, Pandas, SciPy, Matplotlib for data analysis and visualization
+
+**Frontend**
+- React + Vite + Tailwind CSS
+- Three.js or A-Frame (for simple AR overlay simulation)
+- Chart.js or Recharts for dashboard metrics visualization
+
+**Data Storage**
+- SQLite or JSON storage for local caching of weather and prediction data.
+
+---
+
+### ⚙️ Features to Implement
+1. **Weather Data Fetcher**
+   - Pulls real-time weather data (temperature, humidity, visibility, wind speed).
+   - Stores 7 days of data locally for training and simulation.
+
+2. **Fog Prediction Model**
+   - Train a simple LSTM to classify/predict fog probability in the next 10 minutes.
+   - Include a function `predict_fog_probability()` returning percentage chance of fog.
+
+3. **Quantum Parameter Optimizer**
+   - Use Qiskit to simulate a quantum circuit that optimizes LSTM hyperparameters (e.g., learning rate, window size).
+   - Compare classical optimizer vs quantum-inspired optimizer results.
+
+4. **Visualization Dashboard**
+   - React frontend showing:
+     - Live fog probability gauge
+     - Line graph of predictions over time
+     - Map mock showing “Fog Ahead” region
+     - Button to toggle between Classical vs Quantum optimization modes.
+
+5. **AR Mock Overlay**
+   - Simple 3D or AR-like overlay (using Three.js or A-Frame) that renders fog visuals and warning text over a simulated road view.
+
+6. **Comparison Metrics**
+   - Show model accuracy, RMSE, and inference time for both modes.
+   - Render performance bar chart and textual summary (“Quantum optimizer improved accuracy by X%”).
+
+---
+
+### 🧪 Example Workflow
+1. Run backend server (`python app.py`) to fetch data and make predictions.
+2. Run frontend (`npm run dev`) to display dashboard and alerts.
+3. Switch optimization modes via a toggle.
+4. See AR fog alert update dynamically with fog risk percentage.
+
+---
+
+### 🧰 Folder Structure
