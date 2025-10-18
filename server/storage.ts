@@ -1,37 +1,75 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import type { WeatherData, FogPrediction, PerformanceMetrics, HistoricalPrediction } from "@shared/schema";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getWeatherData(): Promise<WeatherData | undefined>;
+  setWeatherData(data: WeatherData): Promise<void>;
+  getWeatherHistory(): Promise<WeatherData[]>;
+  addWeatherHistory(data: WeatherData): Promise<void>;
+  
+  getPrediction(modelType: "classical" | "quantum"): Promise<FogPrediction | undefined>;
+  setPrediction(modelType: "classical" | "quantum", prediction: FogPrediction): Promise<void>;
+  
+  getMetrics(modelType: "classical" | "quantum"): Promise<PerformanceMetrics | undefined>;
+  setMetrics(modelType: "classical" | "quantum", metrics: PerformanceMetrics): Promise<void>;
+  
+  getHistory(): Promise<HistoricalPrediction[]>;
+  addHistory(prediction: HistoricalPrediction): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private currentWeather?: WeatherData;
+  private weatherHistory: WeatherData[] = [];
+  private predictions: Map<string, FogPrediction> = new Map();
+  private metrics: Map<string, PerformanceMetrics> = new Map();
+  private predictionHistory: HistoricalPrediction[] = [];
 
-  constructor() {
-    this.users = new Map();
+  private readonly MAX_WEATHER_HISTORY = 168; // 7 days of hourly data
+  private readonly MAX_PREDICTION_HISTORY = 24; // Last 24 predictions
+
+  async getWeatherData(): Promise<WeatherData | undefined> {
+    return this.currentWeather;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async setWeatherData(data: WeatherData): Promise<void> {
+    this.currentWeather = data;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+  async getWeatherHistory(): Promise<WeatherData[]> {
+    return this.weatherHistory;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async addWeatherHistory(data: WeatherData): Promise<void> {
+    this.weatherHistory.push(data);
+    if (this.weatherHistory.length > this.MAX_WEATHER_HISTORY) {
+      this.weatherHistory.shift();
+    }
+  }
+
+  async getPrediction(modelType: "classical" | "quantum"): Promise<FogPrediction | undefined> {
+    return this.predictions.get(modelType);
+  }
+
+  async setPrediction(modelType: "classical" | "quantum", prediction: FogPrediction): Promise<void> {
+    this.predictions.set(modelType, prediction);
+  }
+
+  async getMetrics(modelType: "classical" | "quantum"): Promise<PerformanceMetrics | undefined> {
+    return this.metrics.get(modelType);
+  }
+
+  async setMetrics(modelType: "classical" | "quantum", metrics: PerformanceMetrics): Promise<void> {
+    this.metrics.set(modelType, metrics);
+  }
+
+  async getHistory(): Promise<HistoricalPrediction[]> {
+    return this.predictionHistory;
+  }
+
+  async addHistory(prediction: HistoricalPrediction): Promise<void> {
+    this.predictionHistory.push(prediction);
+    if (this.predictionHistory.length > this.MAX_PREDICTION_HISTORY) {
+      this.predictionHistory.shift();
+    }
   }
 }
 
