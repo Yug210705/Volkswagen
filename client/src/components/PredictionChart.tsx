@@ -73,7 +73,7 @@ export function PredictionChart({ data }: PredictionChartProps) {
           color: "rgb(156, 163, 175)",
           font: {
             size: 12,
-            weight: "500" as const,
+            weight: 500,
           },
           usePointStyle: true,
           padding: 20,
