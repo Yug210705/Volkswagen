@@ -70,15 +70,22 @@
 
   --input: 220 13% 75%;
   --ring: 211 100% 50%;
-  --chart-1: 211 100% 45%;
-  --chart-2: 142 71% 40%;
-  --chart-3: 38 92% 45%;
-  --chart-4: 280 100% 55%;
-  --chart-5: 0 84% 55%;
+  --chart-1: 211 100% 50%;
+  --chart-2: 142 71% 45%;
+  --chart-3: 38 92% 50%;
+  --chart-4: 280 100% 70%;
+  --chart-5: 0 84% 60%;
+  
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;
+  --warning-foreground: 0 0% 100%;
+  --quantum: 280 100% 70%;
+  --quantum-foreground: 0 0% 100%;
 
-  --font-sans: Open Sans, sans-serif;
+  --font-sans: Inter, sans-serif;
   --font-serif: Georgia, serif;
-  --font-mono: Menlo, monospace;
+  --font-mono: JetBrains Mono, monospace;
   --radius: .5rem; /* 8px */
   --shadow-2xs: 0px 2px 0px 0px hsl(220 10% 50% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(220 10% 50% / 0.00);
@@ -188,11 +195,18 @@
 
   --input: 220 13% 35%;
   --ring: 211 100% 50%;
-  --chart-1: 211 100% 65%;
-  --chart-2: 142 71% 60%;
-  --chart-3: 38 92% 65%;
+  --chart-1: 211 100% 60%;
+  --chart-2: 142 71% 55%;
+  --chart-3: 38 92% 55%;
   --chart-4: 280 100% 75%;
-  --chart-5: 0 84% 70%;
+  --chart-5: 0 84% 65%;
+  
+  --success: 142 71% 55%;
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 55%;
+  --warning-foreground: 0 0% 100%;
+  --quantum: 280 100% 75%;
+  --quantum-foreground: 0 0% 100%;
 
   --shadow-2xs: 0px 2px 0px 0px hsl(220 15% 5% / 0.00);
   --shadow-xs: 0px 2px 0px 0px hsl(220 15% 5% / 0.00);
